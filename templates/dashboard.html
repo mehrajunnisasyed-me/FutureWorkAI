@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - FutureWork AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FutureWork AI</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+
+<section class="dashboard">
+
+    <p class="tag">CAREER INTELLIGENCE DASHBOARD</p>
+
+    <h1>AI Impact on Different Jobs</h1>
+
+    <p class="dashboard-intro">
+        Explore saved job analyses and estimated task-level
+        automation potential.
+    </p>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <p>Total Jobs Analyzed</p>
+            <h2>{{ total_jobs }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Average Automation Risk</p>
+            <h2>{{ average_risk }}%</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>High Risk Jobs</p>
+            <h2>{{ high_risk_jobs }}</h2>
+        </div>
+
+    </div>
+
+
+    <!-- SAVED ANALYSES -->
+
+    <div class="job-table">
+
+        <h2>Recent Job Analyses</h2>
+
+        {% if analyses %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Occupation</th>
+                    <th>Automation Risk</th>
+                    <th>Risk Level</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for analysis in analyses %}
+
+                <tr>
+                    <td>{{ analysis["job"] }}</td>
+
+                    <td>
+                        {{ analysis["risk"] }}%
+                    </td>
+
+                    <td>
+                        {{ analysis["risk_level"] }}
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <p>
+            No job analyses have been saved yet.
+            Analyze a job from the homepage to see it here.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CHART -->
+
+    <div class="chart-card">
+
+        <h2>Automation Risk by Saved Job</h2>
+
+        <canvas id="riskChart"></canvas>
+
+    </div>
+
+
+    <!-- HOW IT WORKS -->
+
+    <div class="adapt-card">
+
+        <p class="tag">HOW IT WORKS</p>
+
+        <h2>How FutureWork AI Generates a Prediction</h2>
+
+        <p>
+            The system uses a machine-learning model to estimate
+            automation potential from five job characteristics.
+        </p>
+
+        <div class="result-grid">
+
+            <div class="result-box">
+                <h3>01 — Repetitive Tasks</h3>
+                <p>
+                    Measures how much of the work consists of
+                    repetitive or routine activities.
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>02 — Digital Tasks</h3>
+                <p>
+                    Measures how much of the work can be performed
+                    using digital systems.
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>03 — Creativity</h3>
+                <p>
+                    Estimates the level of creative thinking
+                    required by the role.
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>04 — Human Interaction</h3>
+                <p>
+                    Represents the amount of direct human
+                    communication involved.
+                </p>
+            </div>
+
+            <div class="result-box">
+                <h3>05 — Decision Making</h3>
+                <p>
+                    Represents the level of judgment and
+                    decision-making required.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ML MODEL -->
+
+    <div class="note-card">
+
+        <h3>🤖 Machine Learning Model</h3>
+
+        <p>
+            FutureWork AI uses a Random Forest Regression model
+            trained on demonstration occupation data. The model
+            learns relationships between job characteristics and
+            estimated automation-risk values.
+        </p>
+
+        <p>
+            The result represents estimated task-level automation
+            potential and should not be interpreted as a guaranteed
+            prediction of individual job loss.
+        </p>
+
+    </div>
+
+
+    <!-- IMPORTANT NOTE -->
+
+    <div class="note-card">
+
+        <h3>Important</h3>
+
+        <p>
+            The model and occupation values are a prototype
+            demonstration. They are not official employment
+            forecasts.
+        </p>
+
+    </div>
+   <div style="text-align: center; margin-top: 40px;">
+    <a href="/" class="main-button">
+        ← Analyze Another Job
+    </a>
+</div>
+</section>
+
+
+<footer>
+
+    <h3>FutureWork AI</h3>
+
+    <p>
+        Understanding the changing relationship between AI,
+        tasks and careers.
+    </p>
+
+</footer>
+
+
+<script>
+
+const ctx = document.getElementById('riskChart');
+
+const jobLabels = [
+    {% for analysis in analyses %}
+        "{{ analysis['job'] }}",
+    {% endfor %}
+];
+
+const riskValues = [
+    {% for analysis in analyses %}
+        {{ analysis['risk'] }},
+    {% endfor %}
+];
+
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: jobLabels,
+
+        datasets: [{
+
+            label: 'Estimated Automation Risk (%)',
+
+            data: riskValues
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                max: 100,
+
+                title: {
+
+                    display: true,
+
+                    text: 'Estimated Risk (%)'
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

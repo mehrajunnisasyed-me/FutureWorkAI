@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Analysis - FutureWork AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FutureWork AI</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+</nav>
+
+
+<section class="results">
+
+    <p class="tag">AI JOB IMPACT ANALYSIS</p>
+
+    <h1>{{ job }}</h1>
+
+    <p class="result-intro">
+        Our machine-learning model analyzed the characteristics
+        provided for this occupation.
+    </p>
+
+
+    <!-- AUTOMATION RISK -->
+
+    <div class="risk-card">
+
+        <div>
+
+            <p>Estimated Automation Risk</p>
+
+            <h2>{{ risk }}%</h2>
+
+            <span class="risk-level">
+                {{ risk_level }} Risk
+            </span>
+
+        </div>
+
+
+        <!-- RISK METER -->
+
+        <div class="risk-meter">
+
+            <div class="risk-meter-track">
+
+                <div
+                    class="risk-meter-fill"
+                    style="width: {{ risk }}%;">
+                </div>
+
+            </div>
+
+            <div class="risk-scale">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WHAT THIS RESULT MEANS -->
+
+    <div class="interpretation-card">
+
+        <h3>📊 What This Result Means</h3>
+
+        {% if risk >= 70 %}
+
+        <p>
+            This occupation has a <strong>high estimated automation
+            potential</strong> based on the characteristics entered.
+            A larger share of repetitive or digital tasks may be
+            suitable for AI or software assistance.
+        </p>
+
+        {% elif risk >= 40 %}
+
+        <p>
+            This occupation has a <strong>medium estimated automation
+            potential</strong>. Some tasks may be suitable for AI
+            assistance, while other tasks continue to require
+            human skills and judgment.
+        </p>
+
+        {% else %}
+
+        <p>
+            This occupation has a <strong>lower estimated automation
+            potential</strong> based on the characteristics entered.
+            Creativity, human interaction, or decision-making may
+            require stronger human involvement.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- JOB CHARACTERISTICS -->
+
+    <div class="result-grid">
+
+        <div class="result-box">
+
+            <h3>🔁 Repetitive Tasks</h3>
+
+            <strong>{{ repetitive_tasks }}%</strong>
+
+            <p>
+                Higher repetition generally creates more
+                opportunities for automation.
+            </p>
+
+        </div>
+
+
+        <div class="result-box">
+
+            <h3>💻 Digital Tasks</h3>
+
+            <strong>{{ digital_tasks }}%</strong>
+
+            <p>
+                Digital tasks can often be supported by
+                software and AI systems.
+            </p>
+
+        </div>
+
+
+        <div class="result-box">
+
+            <h3>🎨 Creativity</h3>
+
+            <strong>{{ creativity_required }}%</strong>
+
+            <p>
+                Creative requirements can increase the need
+                for human involvement.
+            </p>
+
+        </div>
+
+
+        <div class="result-box">
+
+            <h3>🤝 Human Interaction</h3>
+
+            <strong>{{ human_interaction }}%</strong>
+
+            <p>
+                Human interaction can make complete
+                automation more difficult.
+            </p>
+
+        </div>
+
+
+        <div class="result-box">
+
+            <h3>🧠 Decision Making</h3>
+
+            <strong>{{ decision_making }}%</strong>
+
+            <p>
+                Complex decisions may continue to require
+                human judgment.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- AI VS HUMAN TASKS -->
+
+    <div class="adapt-card">
+
+        <p class="tag">TASK ANALYSIS</p>
+
+        <h2>AI-Suitable vs Human-Dependent Tasks</h2>
+
+        <p>
+            The system identifies task characteristics that may be
+            more suitable for AI assistance and tasks that generally
+            require stronger human involvement.
+        </p>
+
+
+        <div class="task-analysis">
+
+            <div class="task-column">
+
+                <h3>🤖 AI-Suitable Tasks</h3>
+
+                <ul>
+
+                    {% for task in ai_tasks %}
+
+                    <li>{{ task }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+
+            <div class="task-column">
+
+                <h3>👤 Human-Dependent Tasks</h3>
+
+                <ul>
+
+                    {% for task in human_tasks %}
+
+                    <li>{{ task }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FUTURE SKILLS -->
+
+    <div class="adapt-card">
+
+        <p class="tag">CAREER ADAPTATION</p>
+
+        <h2>Recommended Future Skills</h2>
+
+        <p>
+            Based on the job characteristics, these skills can help
+            workers adapt to changing technology and AI-assisted work.
+        </p>
+
+
+        <div class="skills">
+
+            {% for skill in skills %}
+
+            <span>{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- CAREER PATH -->
+
+    <div class="adapt-card">
+
+        <p class="tag">CAREER PATH</p>
+
+        <h2>Possible Future Career Paths</h2>
+
+        <p>
+            Based on the analyzed job characteristics, the system
+            suggests career directions that may align with emerging
+            digital and AI-enabled work.
+        </p>
+
+
+        <div class="skills">
+
+            {% for career in careers %}
+
+            <span>{{ career }}</span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+    <!-- Career Roadmap -->
+
+<section class="roadmap-section">
+
+    <h2>🗺️ Career Roadmap</h2>
+
+    <p class="roadmap-intro">
+        Follow these steps to build the skills needed for your future career.
+    </p>
+
+    <div class="roadmap">
+
+        {% for step in roadmap %}
+
+        <div class="roadmap-step">
+
+            <div class="roadmap-number">
+                {{ loop.index }}
+            </div>
+
+            <div class="roadmap-content">
+                <p>{{ step }}</p>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- METHODOLOGY -->
+
+    <div class="note-card">
+
+        <h3>🤖 How This Prediction Works</h3>
+
+        <p>
+            WorkShift AI uses a Random Forest Regression model
+            trained on demonstration occupation data.
+            The model processes five job characteristics and
+            produces an estimated task-level automation
+            potential score.
+        </p>
+
+        <p>
+            The result is a prototype estimate and should not
+            be interpreted as a guaranteed prediction of
+            individual job loss.
+        </p>
+
+    </div>
+
+
+    <a href="/" class="main-button">
+        Analyze Another Job →
+    </a>
+
+</section>
+
+
+<footer>
+
+    <h3>WorkShift AI</h3>
+
+    <p>
+        Understanding the changing relationship between AI,
+        tasks and careers.
+    </p>
+
+    <p class="footer-small">
+        AI automation risk is an estimate of task-level
+        automation potential, not a prediction of individual
+        job loss.
+    </p>
+
+</footer>
+
+</body>
+</html>
